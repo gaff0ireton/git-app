@@ -3,7 +3,7 @@ export type GitCommand = {
   title: string;
   command: string;
   description: string;
-  category: "basic" | "branch" | "commit" | "remote" | "stash" | "undo";
+  category: "basic" | "branch" | "commit" | "tag" | "remote" | "stash" | "undo";
 };
 
 export const gitCommands: GitCommand[] = [
@@ -171,6 +171,80 @@ export const gitCommands: GitCommand[] = [
   },
 
   // =========================
+  // tag
+  // =========================
+  {
+    id: "git-tag-list",
+    title: "タグ一覧を確認",
+    command: "git tag",
+    description: "ローカルリポジトリにあるタグの一覧を表示する",
+    category: "tag",
+  },
+  {
+    id: "git-tag-create",
+    title: "現在のコミットにタグを作成",
+    command: "git tag <tag-name>",
+    description: "現在のコミット（HEAD）に軽量タグを作成する",
+    category: "tag",
+  },
+  {
+    id: "git-tag-create-commit",
+    title: "指定コミットにタグを作成",
+    command: "git tag <tag-name> <commit>",
+    description: "指定したコミットに軽量タグを作成する",
+    category: "tag",
+  },
+  {
+    id: "git-tag-annotated",
+    title: "メッセージ付きタグを作成",
+    command: 'git tag -a <tag-name> -m "<message>"',
+    description: "現在のコミットに、メッセージや作成者情報を持つ注釈付きタグを作成する",
+    category: "tag",
+  },
+  {
+    id: "git-tag-annotated-commit",
+    title: "指定コミットにメッセージ付きタグを作成",
+    command: 'git tag -a <tag-name> <commit> -m "<message>"',
+    description: "指定したコミットに注釈付きタグを作成する",
+    category: "tag",
+  },
+  {
+    id: "git-tag-show",
+    title: "タグの内容を確認",
+    command: "git show <tag-name>",
+    description: "指定したタグが指すコミットやタグの詳細を確認する",
+    category: "tag",
+  },
+  {
+    id: "git-tag-delete",
+    title: "ローカルタグを削除",
+    command: "git tag -d <tag-name>",
+    description: "指定したローカルタグを削除する（リモートのタグは残る）",
+    category: "tag",
+  },
+  {
+    id: "git-tag-push",
+    title: "指定タグをPush",
+    command: "git push origin <tag-name>",
+    description: "指定したローカルタグをリモートリポジトリへ送信する",
+    category: "tag",
+  },
+  {
+    id: "git-tag-push-all",
+    title: "すべてのタグをPush",
+    command: "git push origin --tags",
+    description: "ローカルにあるすべてのタグをリモートリポジトリへ送信する",
+    category: "tag",
+  },
+  {
+    id: "git-tag-delete-remote",
+    title: "リモートタグを削除",
+    command: "git push origin --delete refs/tags/<tag-name>",
+    description: "originにある指定したリモートタグを削除する",
+    category: "tag",
+  },
+
+  // =========================
   // remote
   // =========================
   {
@@ -292,6 +366,22 @@ export const gitCommands: GitCommand[] = [
     command: "git restore --staged <file-name>",
     description:
       "指定したファイルをステージングエリアから外す。ファイル自体の変更内容は残る",
+    category: "undo",
+  },
+  {
+    id: "git-restore-from-branch",
+    title: "別ブランチから指定ファイルを取り込む",
+    command: "git restore --source=<branch-name> -- <file-name>",
+    description:
+      "指定したローカルブランチのファイル内容を現在の作業ツリーに反映する。既存の変更は上書きされる",
+    category: "undo",
+  },
+  {
+    id: "git-restore-from-remote-branch",
+    title: "リモートブランチから指定ファイルを取り込む",
+    command: "git restore --source=origin/<branch-name> -- <file-name>",
+    description:
+      "リモート追跡ブランチの指定ファイルを現在の作業ツリーに反映する。最新状態を使う場合は先にgit fetchを実行する",
     category: "undo",
   },
   {
