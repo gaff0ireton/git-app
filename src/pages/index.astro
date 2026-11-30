@@ -1,12 +1,13 @@
 ---
 import { gitCommands } from '../data/gitCommand';
-import GitCommandCard from '../components/GitCommandCard.astro';
+import GitCommandCard from '../components/GitCommandCard.tsx';
 import Searchform from '../components/Searchform.astro';
 import Filter from '../components/Filter.astro';
 import Layout from '../layouts/Layout.astro';
 import '../styles/global.css';
 import '../styles/global.scss';
 import { Icon } from 'astro-icon/components';
+import GitCommandApp from '../components/GitCommandApp';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -20,18 +21,7 @@ import { Icon } from 'astro-icon/components';
         <Filter />
       </div>
       <p class="number-text"></p>
-      <section class="command-list">
-        {
-          gitCommands.map((item) => (
-            <GitCommandCard
-              category={item.category}
-              title={item.title}
-              command={item.command}
-              description={item.description}
-            />
-          ))
-        }
-      </section>
+      <GitCommandApp client:load />
       <div class="empty-result" hidden>
         <Icon name="lucide:search-x" width={32} height={32} style="color: #94a3b8" />
         <p>該当するコマンドがありません</p>
