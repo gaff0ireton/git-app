@@ -16,17 +16,7 @@ import GitCommandApp from '../components/GitCommandApp';
 <Layout title="gitApp">
   <div class="app-body">
     <main>
-      <div class="command-filter">
-        <Searchform />
-        <Filter />
-      </div>
-      <p class="number-text"></p>
       <GitCommandApp client:load />
-      <div class="empty-result" hidden>
-        <Icon name="lucide:search-x" width={32} height={32} style="color: #94a3b8" />
-        <p>該当するコマンドがありません</p>
-        <p>別のキーワードで検索してみてください</p>
-      </div>
     </main>
   </div>
 </Layout>
