@@ -36,20 +36,20 @@ export default function GitCommandApp() {
       </div>
       <p className="number-text">全{searchedCommands.length}件</p>
       {
-        searchedCommands.length !== 0 &&
-        <section className="command-list">
-          {searchedCommands.map(({ id, category, title, command, description }) => (
-            <GitCommandCard
-              key={id}
-              category={category}
-              title={title}
-              command={command}
-              description={description}
-            />
-          ))}
-        </section>
+        searchedCommands.length === 0 ?
+          <NoResult /> :
+          <section className="command-list">
+            {searchedCommands.map(({ id, category, title, command, description }) => (
+              <GitCommandCard
+                key={id}
+                category={category}
+                title={title}
+                command={command}
+                description={description}
+              />
+            ))}
+          </section>
       }
-      {searchedCommands.length === 0 && <NoResult />}
     </>
   );
 }
